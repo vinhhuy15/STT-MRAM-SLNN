@@ -1,6 +1,6 @@
 {
   "description": "Five-curve sigma_mu sweep; MLNN omitted",
-  "created_by_script": "D:\\downloads\\sttmram_global_ffnn_training\\run_all_curves.py",
+  "created_by_script": "run_all_curves.py",
   "script_sha256": "43c72705bcb0a8f3f7f56967038d90dee39e5bf1b9e6c4f2f2d5910f4dcf6761",
   "config": {
     "p1": 0.0002,
@@ -85,7 +85,7 @@
   },
   "ffnn_training_strategy": "One global no-offset model trained on sigma=0.08..0.15 with 1.5M samples; reused for all evaluation sigmas",
   "checkpoint_file": {
-    "path": "D:\\downloads\\sttmram_global_ffnn_training\\models\\deep_ffnn_model.pt",
+    "path": "models/deep_ffnn_model.pt",
     "sha256": "c33e3ee639c5f6e838341c5461b41e2c1f200f8e77db89d84cb8976645216776"
   },
   "elapsed_seconds": 1241.50097322464,

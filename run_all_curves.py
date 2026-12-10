@@ -98,6 +98,14 @@ from paper79.joint_bch_sparse import (
 
 # Dense CPU inference/training is faster and more reproducible with one thread.
 torch.set_num_threads(1)
+
+
+def _portable_path(path: Path) -> str:
+    """Path relative to the project folder when possible, so manifests don't leak local paths."""
+    try:
+        return Path(path).resolve().relative_to(Path(__file__).resolve().parent).as_posix()
+    except ValueError:
+        return Path(path).name
 try:
     torch.set_num_interop_threads(1)
 except RuntimeError:
@@ -1236,7 +1244,7 @@ def run_p1_sweep(
     script_path = Path(__file__).resolve()
     manifest = {
         "description": "Five established BER curves versus P1 at fixed sigma_mu",
-        "created_by_script": str(script_path),
+        "created_by_script": _portable_path(script_path),
         "script_sha256": file_sha256(script_path),
         "controlled_variable": "P1",
         "fixed_sigma_mu_percent": sigma_percent,
@@ -1253,10 +1261,10 @@ def run_p1_sweep(
         ),
         "config_except_p1": asdict(base_config),
         "checkpoint_file": {
-            "path": str(model_path),
+            "path": _portable_path(model_path),
             "sha256": file_sha256(model_path),
         },
-        "output_file": str(output_path),
+        "output_file": _portable_path(output_path),
         "elapsed_seconds": time.time() - started,
     }
     with (output_dir / f"run_manifest_p1_sigma{sigma_percent}.json").open(
@@ -1306,7 +1314,7 @@ def run_joint_bch15_experiment(
             "Controlled BCH(15,7)+6 zero padding+3 sparse blocks experiment: "
             "cascaded FFNN/hard/BCH versus exact joint ML over 27 resistances"
         ),
-        "created_by_script": str(script_path),
+        "created_by_script": _portable_path(script_path),
         "script_sha256": file_sha256(script_path),
         "config": asdict(config),
         "sigmas_percent": list(args.sigmas),
@@ -1318,10 +1326,10 @@ def run_joint_bch15_experiment(
         "baseline": "global FFNN per 9-cell block -> hard 21 bits -> BCH(15,7)",
         "proposed": "argmax over 128 exact channel likelihoods using all 27 cells",
         "checkpoint_file": {
-            "path": str(model_path),
+            "path": _portable_path(model_path),
             "sha256": file_sha256(model_path),
         },
-        "output_file": str(output_path),
+        "output_file": _portable_path(output_path),
         "elapsed_seconds": time.time() - started,
     }
     with (output_dir / "run_manifest_joint_bch15_sparse27.json").open(
@@ -1369,7 +1377,7 @@ def run_classical_distance_experiment(
     script_path = Path(__file__).resolve()
     manifest = {
         "description": "Paired non-AI Euclidean versus Mahalanobis sparse decoding",
-        "created_by_script": str(script_path),
+        "created_by_script": _portable_path(script_path),
         "script_sha256": file_sha256(script_path),
         "hypothesis": "Channel-aware pooled Mahalanobis distance reduces BER/FER.",
         "controlled_comparison": (
@@ -1385,7 +1393,7 @@ def run_classical_distance_experiment(
         "covariance_diagonal_by_sigma": covariance_diagonals,
         "config": asdict(config),
         "sigmas_percent": list(args.sigmas),
-        "output_file": str(output_path),
+        "output_file": _portable_path(output_path),
         "elapsed_seconds": time.time() - started,
         "uses_ai": False,
     }
@@ -1524,7 +1532,7 @@ def run(args: argparse.Namespace) -> None:
     script_path = Path(__file__).resolve()
     manifest = {
         "description": "Five-curve sigma_mu sweep; MLNN omitted",
-        "created_by_script": str(script_path),
+        "created_by_script": _portable_path(script_path),
         "script_sha256": file_sha256(script_path),
         "config": asdict(config),
         "sigmas_percent": list(args.sigmas),
@@ -1555,7 +1563,7 @@ def run(args: argparse.Namespace) -> None:
             "1.5M samples; reused for all evaluation sigmas"
         ),
         "checkpoint_file": {
-            "path": str(model_path),
+            "path": _portable_path(model_path),
             "sha256": file_sha256(model_path),
         },
         "elapsed_seconds": time.time() - run_start,
