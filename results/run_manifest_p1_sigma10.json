@@ -1,6 +1,6 @@
 {
   "description": "Five established BER curves versus P1 at fixed sigma_mu",
-  "created_by_script": "D:\\downloads\\sttmram_global_ffnn_training\\run_all_curves.py",
+  "created_by_script": "run_all_curves.py",
   "script_sha256": "4c6eb5b3c5cf9df1504ba4d52f3957cb2c312194271f117a9bfe5f207f469012",
   "controlled_variable": "P1",
   "fixed_sigma_mu_percent": 10,
@@ -60,9 +60,9 @@
     "seed": 42
   },
   "checkpoint_file": {
-    "path": "D:\\downloads\\sttmram_global_ffnn_training\\models\\deep_ffnn_model.pt",
+    "path": "models/deep_ffnn_model.pt",
     "sha256": "c33e3ee639c5f6e838341c5461b41e2c1f200f8e77db89d84cb8976645216776"
   },
-  "output_file": "D:\\downloads\\sttmram_global_ffnn_training\\results\\all_curves_p1_sigma10.csv",
+  "output_file": "results/all_curves_p1_sigma10.csv",
   "elapsed_seconds": 157.06864166259766
 }
