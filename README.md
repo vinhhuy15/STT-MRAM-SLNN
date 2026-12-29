@@ -9,6 +9,10 @@ PyTorch implementation of our paper **SLNN-Assisted Decoding of a 7/9-Rate Spars
   <img src="figures/fig2.png" width="840" alt="Fig. 2. The SLNN predicts a codeword index through three hidden layers of 128, 64 and 32 neurons. A lookup table maps the index to seven bits.">
 </p>
 
+## Abstract
+
+Spin-transfer torque magnetic random-access memory (STT-MRAM) is a promising non-volatile memory technology, but its reliability remains constrained by asymmetric write failures and read errors, which conventional maximum-likelihood (ML) decoders struggle to correct efficiently. This paper proposes a single-label neural network (SLNN)-based decoder for the existing 7/9-rate sparse code as a data-driven alternative to conventional ML decoding. The approach reformulates sparse-code decoding as a 128-class single-label classification problem, enabling the network to directly learn the nonlinear mapping between noisy received vectors and valid sparse codewords using the soft information of the received signals. A lightweight feedforward neural network is adopted to preserve low implementation complexity. Simulation results show that, compared with the conventional sparse-code decoder, the proposed decoder reduces the bit-error rate (BER) and frame-error rate (FER) by 65.9% and 65.2%, respectively, under a resistance-variation sweep, and by 75.8% and 75.2%, respectively, under a write-error-probability sweep. These results confirm the effectiveness of codeword-level neural decoding for improving STT-MRAM reliability.
+
 ## Run
 
 ```bash
